@@ -14,7 +14,19 @@
     <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
     <link rel="icon" type="image/png" href="./logo.png" />
     <title>Titanic Pearl – HR</title>
-    <script type="module" crossorigin src="./assets/index-CK72iZE4.js"></script>
+    <script>
+      // Basic deterrent against casual right-click / DevTools shortcuts.
+      // NOTE: this does not and cannot block a determined user — see chat.
+      document.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      document.addEventListener('keydown', function (e) {
+        var k = e.key;
+        if (k === 'F12') { e.preventDefault(); return; }
+        var c = e.ctrlKey || e.metaKey;
+        if (c && e.shiftKey && (k === 'I' || k === 'i' || k === 'J' || k === 'j' || k === 'C' || k === 'c')) { e.preventDefault(); return; }
+        if (c && (k === 'U' || k === 'u')) { e.preventDefault(); return; }
+      });
+    </script>
+    <script type="module" crossorigin src="./assets/index-Dz4fqCuG.js"></script>
     <link rel="stylesheet" crossorigin href="./assets/index-egbhos0-.css">
   </head>
   <body>

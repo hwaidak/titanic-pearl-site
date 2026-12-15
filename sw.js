@@ -1,5 +1,5 @@
 // Titanic Pearl HR – service worker: keeps the app shell available and fast. Data calls (Supabase) are never cached.
-const CACHE = 'tp-shell-v3';
+const CACHE = 'tp-shell-v4';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => {
   e.waitUntil((async () => {
@@ -28,7 +28,7 @@ self.addEventListener('push', e => {
   let d = {};
   try { d = e.data ? e.data.json() : {}; } catch { d = { title: 'Titanic Pearl', body: e.data ? e.data.text() : '' }; }
   e.waitUntil(self.registration.showNotification(d.title || 'Titanic Pearl', {
-    body: d.body || '', icon: './icon-192.png', badge: './icon-192.png', tag: d.tag, data: { url: d.url || '#/notifications' }, dir: 'auto',
+    body: d.body || '', icon: './icon-192.png', badge: './icon-192.png', tag: d.tag, renotify: !!d.tag, data: { url: d.url || '#/notifications' }, dir: 'auto',
   }));
 });
 self.addEventListener('notificationclick', e => {
